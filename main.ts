@@ -1,35 +1,22 @@
-// Donut Duel entry (Node 22, standard library only): writes one complete donut recipe for
-// 1 kg of high-protein flour to /output/entry.txt (UTF-8, under the 1000-character gate).
-//
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const recipe = `1KG HIGH-PROTEIN DONUTS (makes ~24)
+Ingredients: 1000g high-protein bread flour (13%+ protein), 520g warm milk (35C), 120g sugar, 14g instant yeast, 12g salt, 2 eggs (100g), 100g soft butter, 10g vanilla extract.
+Method:
+1. Knead: mix all except butter 3 min; add butter, knead 12 min until smooth windowpane, dough temp 26C.
+2. Proof: cover, rise 60 min at 28C until doubled.
+3. Shape: roll to 12mm thick, cut 8cm rings, rest 30 min on floured tray.
+4. Fry: oil at 170C, fry 60-75 sec per side until golden; drain on rack.
+Glaze A Vanilla: whisk 250g icing sugar + 40g milk + 5g vanilla; dip warm donuts.
+Glaze B Chocolate: whisk 200g icing sugar + 30g cocoa + 50g milk; dip warm donuts.
+Fail-proof tips:
+1. Poke test: dent springs back slowly = ready; fast = underproofed.
+2. Hold oil at 168-172C and fry small batches so temp never crashes.
+3. Milk max 35C - hotter kills yeast; butter must be soft, never melted.`;
 
-const RECIPE = [
-  'THE 1 KG HIGH-PROTEIN DONUT (makes ~24)',
-  '',
-  'Ingredients: 1,000 g high-protein bread flour; 500 ml warm milk (40°C); 100 g sugar; 14 g instant yeast; 4 yolks; 100 g soft butter; 12 g salt; oil for frying.',
-  '',
-  'Steps:',
-  '1. Stir yeast + 1 tbsp sugar into milk; rest 5 min, foamy.',
-  '2. Mix flour, rest of sugar, salt, yolks, yeasty milk. Knead 5 min, add butter, knead 10 min until smooth, elastic.',
-  '3. Cover, proof 60 min at 28-30°C until doubled.',
-  '4. Roll 1.5 cm thick, cut rings (8 cm cutter, 3 cm hole). Proof 30-40 min, puffy.',
-  '5. Fry at 170-175°C, 60-90 sec per side, golden. Drain on a rack.',
-  '',
-  'Glaze 1 vanilla: 200 g icing sugar + 4 tbsp milk + 1 tsp vanilla; dip warm.',
-  'Glaze 2 chocolate: melt 150 g dark chocolate + 2 tbsp butter; dip, sprinkles.',
-  '',
-  'Fail-proof tips:',
-  '1. Oil under 170°C = greasy donuts. Use a thermometer; fry 3-4 at a time so heat holds.',
-  '2. Under-proofed dough fries dense. Wait for doubled size, slow spring-back when poked.',
-  '3. Drain on a rack, never paper: trapped steam makes donuts soggy.',
-].join('\n');
-
-if (RECIPE.length > 1000) throw new Error(`recipe is ${RECIPE.length} chars, gate is 1000`);
-
-writeFileSync(join(OUTPUT_DIR, 'entry.txt'), RECIPE);
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), recipe, "utf8");
+console.log(`Wrote ${recipe.length} chars to ${join(outputDir, "entry.txt")}`);
