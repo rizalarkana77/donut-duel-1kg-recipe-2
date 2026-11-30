@@ -3,8 +3,8 @@
 Entry for the make.fun bounty "Donut Duel: The 1 kg High-Protein Recipe".
 
 ![make.fun badge](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731.svg)
-![rank](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/rizalarkana77/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/rank.svg)
-![reward](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/rizalarkana77/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/reward.svg)
+![rank](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/rizalarkana77/donut-duel-1kg-recipe-2/rank.svg)
+![reward](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/rizalarkana77/donut-duel-1kg-recipe-2/reward.svg)
 
 `main.ts` (Node 22, standard library only) writes one complete donut recipe for
 1 kg of high-protein flour to `/output/entry.txt`: exact ingredient amounts,
